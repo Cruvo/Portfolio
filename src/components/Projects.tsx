@@ -14,13 +14,13 @@ function Info({ p, onOpen, hasMedia }: { p: Project; onOpen: () => void; hasMedi
   const { externalTrailer } = getMedia(p)
   return (
     <div>
-      <p className="mb-2 text-sm text-mute">
-        {p.platform} · {p.status}
-      </p>
+      {(p.platform || p.status) && (
+        <p className="mb-2 text-sm text-mute">{[p.platform, p.status].filter(Boolean).join(' · ')}</p>
+      )}
       <h3 className="font-display text-2xl font-extrabold leading-tight sm:text-4xl">{p.title}</h3>
       <p className="mt-1 font-medium text-accent">{p.tagline}</p>
       <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-mute lg:line-clamp-none lg:text-base">{p.description}</p>
-      <p className="mt-4 text-sm text-cream/70">{p.tech.join(' · ')}</p>
+      {p.tech && p.tech.length > 0 && <p className="mt-4 text-sm text-cream/70">{p.tech.join(' · ')}</p>}
       <div className="mt-4 flex flex-wrap gap-3">
         {hasMedia && (
           <button type="button" onClick={onOpen} className="min-h-11 rounded-full bg-accent px-5 py-2 text-sm font-bold text-ink hover:opacity-90">
@@ -97,6 +97,16 @@ function ConsoleProjects() {
   const p = projects[game]
   const { items, externalTrailer } = getMedia(p)
   const index = Math.min(media, Math.max(items.length - 1, 0))
+
+  // slideshow: move to the next screenshot every 3 seconds, starting over after any manual click.
+  // Paused while the full-screen gallery is open, off-screen, or on a video clip.
+  useEffect(() => {
+    if (!near || theater || items.length < 2 || items[index]?.type === 'video') return
+    const t = setTimeout(() => setMedia((index + 1) % items.length), 3000)
+    return () => clearTimeout(t)
+    // items is rebuilt every render, so depend on what actually changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [near, theater, game, index, items.length])
 
   const stepMedia = (d: number) => {
     if (items.length > 1) setMedia((index + d + items.length) % items.length)

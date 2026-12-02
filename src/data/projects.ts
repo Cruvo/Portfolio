@@ -1,13 +1,14 @@
-export type Status = 'In development' | 'Live' | 'Completed' | 'Game jam'
+export type Status = 'In development' | 'Live' | 'Completed' | 'Game jam' | 'Coming Soon'
 
 export interface Project {
   id: string
   title: string
   tagline: string
   description: string
-  platform: string
-  tech: string[]
-  status: Status
+  /** optional: shown only when set */
+  platform?: string
+  tech?: string[]
+  status?: Status
   /** YouTube link (plays on the page), direct .mp4 link, or any other video URL (opens in a new tab) */
   trailer?: string
   link?: { label: string; href: string }
@@ -18,12 +19,12 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'last-call',
-    title: 'Last Call',
+    title: 'Karaoke Bar Sim',
     tagline: "Run a karaoke bar",
-    description: "A management sim where the karaoke bar is yours to run. I'm building it solo in Unity, headed for Steam under Cruvo Games.",
+    description: "A management sim where the karaoke bar is yours to run. Game is on its testing stage, headed for Steam under Cruvo Games.",
     platform: 'PC',
     tech: ['Unity', 'C#', 'Steam'],
-    status: 'In development',
+    status: 'Coming Soon',
     trailer: '', // paste trailer link here
   },
   {
@@ -48,13 +49,14 @@ export const projects: Project[] = [
   },
   {
     id: 'football-manager',
-    title: 'Football Manager',
-    tagline: "Climb the league pyramid",
-    description: "A football management game played through its menus, set in a procedurally generated league pyramid.",
+    title: 'Non-League',
+    tagline: "A Football manager game",
+    description: "Football manager game where you manage your football club via different tactics to reach its goals.",
     platform: 'PC',
     tech: ['Unity', 'C#', 'Procedural generation', 'UI'],
-    status: 'Completed',
+    status: 'Live',
     trailer: '', // paste trailer link here
+    link: { label: 'Play now', href: 'https://sportle.fun' }
   },
   {
     id: 'sportle',
@@ -65,36 +67,58 @@ export const projects: Project[] = [
     tech: ['Next.js', 'TypeScript'],
     status: 'Live',
     trailer: '', // paste trailer link here
-    link: { label: 'Play now', href: 'https://sportle.fun' },
+    link: { label: 'Play now', href: 'https://cruvo.itch.io/non-league' },
   },
   {
     id: 'ev-charger-idle',
-    title: 'EV Charger Idle',
+    title: 'PeakLoad',
     tagline: "One charger to a whole network",
-    description: "An idle tycoon that starts with a single EV charger. Keep reinvesting until it is a network of stations.",
+    description: "An idle tycoon where you manage an EV charging station and expand it into a network.",
     platform: 'Mobile',
     tech: ['Unity', 'C#', 'Idle systems'],
-    status: 'Completed',
+    status: 'In development',
     trailer: '', // paste trailer link here
   },
   {
     id: 'gaming-cafe-idle',
-    title: 'Gaming Cafe Idle',
-    tagline: "Keep every seat busy",
-    description: "A tycoon where customers pay to play. Turn their money into a bigger, busier gaming cafe.",
+    title: 'LAN Empire',
+    tagline: "Gaming cafe tycoon",
+    description: "Start a gaming cafe with a single pc to later expand into a large shop.",
     platform: 'Mobile',
     tech: ['Unity', 'C#', 'Idle systems'],
-    status: 'Completed',
+    status: 'In development',
     trailer: '', // paste trailer link here
   },
   {
     id: 'wishing-well',
-    title: 'The Wishing Well Department',
+    title: 'I Wish Well',
     tagline: "Made for a game jam",
     description: "A game jam entry, taken from first idea to playable against the clock.",
     platform: 'PC',
     tech: ['Unity', 'C#'],
     status: 'Game jam',
+    trailer: '', // paste trailer link here
+    link: { label: 'Play now', href: 'https://cruvo.itch.io/i-wish-well' },
+  },
+  // Platform, status and tech are left out on purpose until they are confirmed.
+  {
+    id: 'wanderwood',
+    title: 'Wanderwood',
+    tagline: 'A cozy game',
+    description: 'A game just about walking around a world so calm to relax with some side quests.',
+    platform: 'Mobile',
+    tech: ['Unity', 'C#'],
+    status: 'Coming Soon',
+    trailer: '', // paste trailer link here
+  },
+  {
+    id: 'packitup',
+    title: 'PackItUp',
+    tagline: 'A puzzle game',
+    description: 'A puzzle game from Cruvo Games.',
+    platform: 'Mobile',
+    tech: ['Unity', 'C#'],
+    status: 'Coming Soon',
     trailer: '', // paste trailer link here
   },
 ]
