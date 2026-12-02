@@ -10,8 +10,43 @@
     <meta property="og:title" content="Raihanudheen M (Cruvo) · Game Developer" />
     <meta property="og:description" content="Games designed and built by solo developer Raihanudheen M." />
     <meta property="og:image" content="https://cruvo.github.io/Portfolio/cruvo-banner.webp" />
+    <style>
+      /* Loading screen. Plain HTML and CSS so it paints instantly, before any script arrives. */
+      html { background: #0d0d0d; }
+      html:has(#boot) { overflow: hidden; }
+      #boot {
+        position: fixed; inset: 0; z-index: 1000;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+        background: radial-gradient(70% 60% at 50% 48%, #1f1f1f, #0b0b0b 100%);
+        color: #e4e4e4; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        transition: opacity 0.5s ease, visibility 0.5s;
+      }
+      #boot.done { opacity: 0; visibility: hidden; }
+      #boot svg { width: 92px; height: 92px; animation: boot-on 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+      #boot .bar { width: min(220px, 56vw); height: 2px; background: #2c2c2c; overflow: hidden; }
+      #boot .bar i { display: block; width: 40%; height: 100%; background: #e4e4e4; animation: boot-bar 1.3s ease-in-out infinite; }
+      #boot p { margin: 0; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #969696; }
+      #boot p b { font-weight: 400; animation: boot-blink 1s steps(1) infinite; }
+      #boot::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0, 0, 0, 0.26) 3px 5px);
+        box-shadow: inset 0 0 120px 30px rgba(0, 0, 0, 0.8);
+      }
+      @keyframes boot-on { 0% { transform: scale(0.2, 0.01); filter: brightness(6); } 40% { transform: scale(1, 0.01); filter: brightness(6); } 100% { transform: scale(1, 1); filter: brightness(1); } }
+      @keyframes boot-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+      @keyframes boot-blink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { #boot svg, #boot .bar i, #boot p b { animation: none; } }
+    </style>
   </head>
   <body>
+    <div id="boot" role="status" aria-label="Loading">
+      <svg viewBox="256 256 512 512" aria-hidden="true">
+        <path fill="#e4e4e4" d="M384 256H768V384H448L384 448V576L448 640H768V768H384L256 640V384Z" />
+        <rect x="544" y="448" width="128" height="128" fill="#8c8c8c" />
+      </svg>
+      <div class="bar"><i></i></div>
+      <p>Loading<b>_</b></p>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -4,6 +4,7 @@ import { ContactShadows, Environment, Html, Lightformer, RoundedBox, Sparkles } 
 import * as THREE from 'three'
 import { heroProgress } from '../lib/heroProgress'
 import ScreenContent from './ScreenContent'
+import { hideBoot } from '../lib/boot'
 import CruvoBadge from './CruvoBadge'
 
 const ACCENT = '#8c8c8c'
@@ -300,6 +301,7 @@ function Scene() {
 export default function HeroScene({ active }: { active: boolean }) {
   return (
     <Canvas
+      onCreated={() => requestAnimationFrame(() => requestAnimationFrame(hideBoot))}
       dpr={[1, 1.75]}
       frameloop={active ? 'always' : 'never'}
       camera={{ position: [0, 2.4, 13], fov: FOV, near: 0.1, far: 60 }}

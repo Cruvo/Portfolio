@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { useMotionValueEvent, useScroll } from 'framer-motion'
 import { heroProgress } from '../lib/heroProgress'
 import { profile } from '../data/profile'
+import { hideBoot } from '../lib/boot'
 
 const HeroScene = lazy(() => import('./HeroScene'))
 
@@ -18,6 +19,7 @@ function canUse3D() {
 
 /** Static hero for visitors without WebGL or who prefer reduced motion. */
 function FlatHero() {
+  useEffect(hideBoot, [])
   return (
     <section id="top" className="relative flex min-h-screen items-center pt-16">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-2">
