@@ -56,7 +56,7 @@ export const projects: Project[] = [
     tech: ['Unity', 'C#', 'Procedural generation', 'UI'],
     status: 'Live',
     trailer: '', // paste trailer link here
-    link: { label: 'Play now', href: 'https://sportle.fun' }
+    link: { label: 'Play now', href: 'https://cruvo.itch.io/non-league' }
   },
   {
     id: 'sportle',
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     tech: ['Next.js', 'TypeScript'],
     status: 'Live',
     trailer: '', // paste trailer link here
-    link: { label: 'Play now', href: 'https://cruvo.itch.io/non-league' },
+    link: { label: 'Play now', href: 'https://sportle.fun' },
   },
   {
     id: 'ev-charger-idle',
