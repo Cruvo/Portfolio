@@ -1,0 +1,8 @@
+node_modules
+dist
+*.tsbuildinfo
+%TEMP%
+.claude
+*.pdf
+.DS_Store
+*.log
