@@ -25,7 +25,7 @@ export default function Nav() {
     >
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <a href="#top" className="flex items-center gap-3 font-display text-lg font-extrabold tracking-wide">
-          <img src="/mark.svg" alt="" className="h-8 w-8" />
+          <img src={`${import.meta.env.BASE_URL}mark.svg`} alt="" className="h-8 w-8" />
           CRUVO
         </a>
         <ul className="flex gap-4 text-xs font-medium text-mute sm:gap-8 sm:text-sm">

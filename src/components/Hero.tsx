@@ -32,7 +32,7 @@ function FlatHero() {
             See the games
           </a>
         </div>
-        <img src="/mark.svg" alt="Cruvo logo" className="mx-auto max-h-80" />
+        <img src={`${import.meta.env.BASE_URL}mark.svg`} alt="Cruvo logo" className="mx-auto max-h-80" />
       </div>
     </section>
   )
